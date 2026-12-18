@@ -6,8 +6,8 @@
 
 ## 다운로드
 
-- **[설치 파일 받기 (SoundRecorder_Setup.exe)](https://github.com/water-color-korea/record/raw/main/download/SoundRecorder_Setup.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
-- **[포터블 받기 (SoundRecorder_Portable.zip)](https://github.com/water-color-korea/record/raw/main/download/SoundRecorder_Portable.zip)** — 압축 풀고 SoundRecorder.exe 실행
+- **[설치 파일 받기 (SoundRecorder_Setup.exe)](https://github.com/water-color-korea/record/releases/latest/download/SoundRecorder_Setup.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
+- **[포터블 받기 (SoundRecorder_Portable.zip)](https://github.com/water-color-korea/record/releases/latest/download/SoundRecorder_Portable.zip)** — 압축 풀고 SoundRecorder.exe 실행
 
 링크는 항상 최신 버전을 가리킵니다. 설치한 프로그램은 켤 때 새 버전을 확인해서 자동으로 업데이트해 줍니다.
 처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 **추가 정보 → 실행**을 누르세요.
@@ -28,6 +28,6 @@
 
 - **start.bat** — 처음 한 번은 필요한 것을 설치(1~3분), 그 다음부터 바로 실행
 - **update.bat** — GitHub 에서 최신 코드 받기
-- **build.bat** — `release` 폴더에 `SoundRecorder_Setup.exe`, `SoundRecorder_Portable.zip`, `version.txt` 생성
-  → 이 세 파일을 저장소 `download` 폴더에 올리면 배포 링크와 자동 업데이트가 함께 갱신됩니다.
-- 버전을 올릴 때는 `rec/__init__.py` 의 `__version__` 을 바꾸고 build.bat 실행
+- **exe 는 자동으로 만들어집니다**: GitHub 에 코드를 올리면(push) GitHub Actions 가 윈도우에서 빌드해 Releases 에 올립니다. (5분 정도)
+- 버전을 올릴 때는 `rec/__init__.py` 의 `__version__` 만 바꿔서 올리면, 설치한 사람들에게 업데이트 안내가 갑니다.
+- **build.bat** — 내 PC 에서 직접 만들어 보고 싶을 때 (`release` 폴더에 생성)

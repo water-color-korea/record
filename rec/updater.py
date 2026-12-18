@@ -1,5 +1,5 @@
 """새 버전 확인 / 자동 업데이트
-GitHub 저장소의 download/version.txt 에 적힌 버전이 더 높으면 업데이트를 권합니다.
+GitHub Releases 최신판의 version.txt 에 적힌 버전이 더 높으면 업데이트를 권합니다.
 """
 import os
 import subprocess
@@ -9,7 +9,7 @@ import urllib.request
 
 from . import __version__
 
-BASE = "https://raw.githubusercontent.com/water-color-korea/record/main/download/"
+BASE = "https://github.com/water-color-korea/record/releases/latest/download/"
 VERSION_URL = BASE + "version.txt"
 SETUP_URL = BASE + "SoundRecorder_Setup.exe"
 PAGE_URL = "https://github.com/water-color-korea/record"

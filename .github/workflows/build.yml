@@ -1,0 +1,43 @@
+name: exe 만들기
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 패키지 설치
+        run: python -m pip install pyinstaller -r requirements.txt
+      - name: exe 빌드 (설치 파일 + 포터블)
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: python build_release.py
+      - name: 버전 읽기
+        id: ver
+        shell: bash
+        run: echo "v=$(tr -d '\r\n' < release/version.txt)" >> "$GITHUB_OUTPUT"
+      - name: Releases 에 올리기
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}-${{ github.run_number }}
+          name: "소리 녹음기 ${{ steps.ver.outputs.v }}"
+          body: |
+            컴퓨터에서 나오는 소리를 녹음하는 프로그램 · 블루로켓(전종근) 개발
+            - SoundRecorder_Setup.exe : 설치 파일 (더블클릭 → 설치)
+            - SoundRecorder_Portable.zip : 설치 없이 압축 풀어 사용
+          files: |
+            release/SoundRecorder_Setup.exe
+            release/SoundRecorder_Portable.zip
+            release/version.txt
+          make_latest: true
