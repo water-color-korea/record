@@ -27,6 +27,16 @@ def _com_init():
             pass
 
 
+def _soundcard():
+    """soundcard 불러오기.
+    주의: soundcard 는 처음 불러올 때 스스로 COM(윈도우 오디오) 준비를 하는데,
+    그 전에 우리가 먼저 준비해 두면 '이미 준비됨' 응답을 오류로 보고 실패한다.
+    그래서 반드시 불러온 '뒤에' _com_init() 을 한다."""
+    import soundcard
+    _com_init()
+    return soundcard
+
+
 def list_outputs():
     """녹음할 수 있는 소리 장치(스피커/헤드셋) 목록: [(id, 이름, 기본장치?)]"""
     if FAKE:
@@ -35,9 +45,8 @@ def list_outputs():
     result = {}
 
     def work():
-        _com_init()
         try:
-            import soundcard as sc
+            sc = _soundcard()
             default = sc.default_speaker()
             result["v"] = [(s.id, s.name, s.id == default.id) for s in sc.all_speakers()]
         except Exception as e:
@@ -124,12 +133,11 @@ class Recorder:
     def _source(self):
         if FAKE:
             return _FakeSource()
-        import soundcard as sc
+        sc = _soundcard()
         mic = sc.get_microphone(id=self.device_id, include_loopback=True)
         return mic.recorder(samplerate=SAMPLERATE, channels=CHANNELS, blocksize=BLOCK)
 
     def _run(self):
-        _com_init()
         writer = None
         try:
             writer = make_writer(self.path, self.fmt, self.bitrate)

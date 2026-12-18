@@ -1,4 +1,4 @@
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 APP_NAME = "소리 녹음기"
 APP_ID = "BlueRocketSoundRecorder"
 AUTHOR = "블루로켓(전종근)"
