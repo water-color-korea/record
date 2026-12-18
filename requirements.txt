@@ -1,0 +1,5 @@
+PySide6-Essentials>=6.6
+soundcard>=0.4.4
+numpy>=1.26
+lameenc>=1.7
+send2trash>=1.8
